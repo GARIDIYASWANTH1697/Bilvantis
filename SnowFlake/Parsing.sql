@@ -1,0 +1,73 @@
+-- Step 1: Create a database and schema
+
+CREATE DATABASE JSON_DB;
+
+CREATE SCHEMA JSON_DB.RAW_SCHEMA;
+
+USE DATABASE JSON_DB;
+USE SCHEMA RAW_SCHEMA;
+
+
+-- step-2 Create internal stage
+CREATE OR REPLACE STAGE JSON_STAGE;
+
+
+SHOW STAGES;
+
+
+-- DESC the stage
+DESC STAGE JSON_STAGE;
+
+
+-- to check upload files
+LIST @JSON_STAGE;
+
+
+-- STAGE READY + UPLOAD FILES
+-- NOW PERFORM PARSING JSON
+
+
+-- step-1: create a file format
+CREATE OR REPLACE FILE FORMAT JSON_FORMAT
+TYPE = JSON;
+
+
+-- step-2:Read Json data from stage
+SELECT
+    $1
+FROM @JSON_STAGE
+(FILE_FORMAT => 'JSON_FORMAT');
+
+
+-- step-3:Extract individual JSON fields
+SELECT
+    $1:customer_id AS CUSTOMER_ID,
+    $1:name::STRING AS NAME,
+    $1:city::STRING AS CITY,
+    $1:salary::NUMBER AS SALARY
+FROM @JSON_STAGE
+(FILE_FORMAT => 'JSON_FORMAT');
+
+-- step-4 : craete a table
+CREATE OR REPLACE TABLE JSON_DB.PUBLIC.CUSTOMERS (
+    CUSTOMER_ID NUMBER,
+    NAME STRING,
+    CITY STRING,
+    SALARY NUMBER
+);
+
+
+-- INSERT VALUES
+INSERT INTO JSON_DB.PUBLIC.CUSTOMERS
+SELECT
+    $1:customer_id::NUMBER,
+    $1:name::STRING,
+    $1:city::STRING,
+    $1:salary::NUMBER
+FROM @JSON_STAGE
+(FILE_FORMAT => 'JSON_FORMAT');
+
+
+
+-- VERIFY
+SELECT * FROM JSON_DB.PUBLIC.CUSTOMERS;

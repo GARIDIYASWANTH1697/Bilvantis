@@ -1,0 +1,52 @@
+-- CRAETE A TABLE
+
+CREATE OR REPLACE TABLE JSON_DB.PUBLIC.EMPLOYEE_HIERARCHY (
+    EMP_ID INT,
+    EMP_NAME VARCHAR,
+    MANAGER_ID INT
+);
+
+-- INSERT DATA
+
+INSERT INTO JSON_DB.PUBLIC.EMPLOYEE_HIERARCHY VALUES
+(1, 'CEO', NULL),
+(2, 'Manager A', 1),
+(3, 'Manager B', 1),
+(4, 'Employee 1', 2),
+(5, 'Employee 2', 2),
+(6, 'Employee 3', 3),
+(7, 'Employee 4', 3);
+
+-- check
+SELECT * FROM JSON_DB.PUBLIC.EMPLOYEE_HIERARCHY;
+
+
+-- step-1: find the top level employee
+
+WITH RECURSIVE EMP_TREE AS (
+
+    -- Anchor member
+    SELECT
+        EMP_ID,
+        EMP_NAME,
+        MANAGER_ID,
+        1 AS LEVEL
+    FROM JSON_DB.PUBLIC.EMPLOYEE_HIERARCHY
+    WHERE MANAGER_ID IS NULL
+
+    UNION ALL
+
+    -- Recursive member
+    SELECT
+        E.EMP_ID,
+        E.EMP_NAME,
+        E.MANAGER_ID,
+        T.LEVEL + 1
+    FROM JSON_DB.PUBLIC.EMPLOYEE_HIERARCHY E
+    JOIN EMP_TREE T
+        ON E.MANAGER_ID = T.EMP_ID
+)
+
+SELECT *
+FROM EMP_TREE
+ORDER BY LEVEL, EMP_ID;
