@@ -1,0 +1,16 @@
+
+# Existing dbt files
+target/
+dbt_packages/
+logs/
+.env
+
+# Python virtual environment
+DBTSETUP/
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
