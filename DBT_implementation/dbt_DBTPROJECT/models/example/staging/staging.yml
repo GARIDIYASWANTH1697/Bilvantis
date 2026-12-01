@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DBT900
+    schema: RAW
+
+    tables:
+      - name: customers
