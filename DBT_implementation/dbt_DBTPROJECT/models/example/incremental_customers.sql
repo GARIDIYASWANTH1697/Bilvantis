@@ -1,4 +1,3 @@
-
 {{
     config(
         materialized='incremental',
@@ -9,18 +8,18 @@
 SELECT
     CUSTOMER_ID,
     FIRST_NAME,
-    EMAIL,
     LAST_NAME,
+    EMAIL,
     CITY,
-    COUNTRY,
     UPDATED_AT
-FROM DBT900.RAW.CUSTOMERS
+
+FROM DBT_KT.RAW.CUSTOMERS
 
 {% if is_incremental() %}
+
 WHERE UPDATED_AT > (
     SELECT MAX(UPDATED_AT)
     FROM {{ this }}
 )
 
 {% endif %}
-
