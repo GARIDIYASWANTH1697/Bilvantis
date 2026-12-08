@@ -1,0 +1,11 @@
+
+version: 2
+
+sources:
+  - name: raw
+    database: MICROBATCH_DB
+    schema: RAW
+    tables:
+      - name: orders
+        config:
+          event_time: ORDER_DATE
