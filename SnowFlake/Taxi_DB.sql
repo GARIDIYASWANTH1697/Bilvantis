@@ -1,0 +1,91 @@
+CREATE DATABASE IF NOT EXISTS TAXI_DB;
+CREATE SCHEMA IF NOT EXISTS TAXI_DB.GOLD;
+USE SCHEMA TAXI_DB.GOLD;
+
+CREATE OR REPLACE TABLE DAILY_REVENUE (
+    PICKUP_DATE DATE, DAY_OF_WEEK STRING, TOTAL_TRIPS NUMBER,
+    TOTAL_REVENUE NUMBER(18,2), AVG_FARE NUMBER(10,2),
+    AVG_DISTANCE_MILES NUMBER(10,2), AVG_TIP NUMBER(10,2));
+
+CREATE OR REPLACE TABLE ZONE_DEMAND (
+    PULOCATIONID NUMBER, PICKUP_BOROUGH STRING, PICKUP_ZONE STRING,
+    TOTAL_TRIPS NUMBER, TOTAL_REVENUE NUMBER(18,2),
+    AVG_FARE NUMBER(10,2), AVG_DISTANCE_MILES NUMBER(10,2));
+
+CREATE OR REPLACE TABLE HOURLY_DEMAND (
+    DAY_NUM NUMBER, DAY_OF_WEEK STRING, PICKUP_HOUR NUMBER,
+    TOTAL_TRIPS NUMBER, TOTAL_REVENUE NUMBER(18,2), AVG_SPEED_MPH NUMBER(10,2));
+
+CREATE OR REPLACE TABLE PAYMENT_SUMMARY (
+    PAYMENT_TYPE NUMBER, PAYMENT_TYPE_DESC STRING, TOTAL_TRIPS NUMBER,
+    TOTAL_REVENUE NUMBER(18,2), AVG_FARE NUMBER(10,2),
+    AVG_TIP NUMBER(10,2), TRIP_SHARE_PCT NUMBER(6,2));
+
+SHOW TABLES IN SCHEMA TAXI_DB.GOLD;
+
+
+
+
+SELECT * FROM TAXI_DB.GOLD.PAYMENT_SUMMARY;
+
+
+
+USE SCHEMA TAXI_DB.GOLD;
+
+SELECT 'DAILY_REVENUE' t, COUNT(*) n FROM DAILY_REVENUE
+UNION ALL SELECT 'ZONE_DEMAND', COUNT(*) FROM ZONE_DEMAND
+UNION ALL SELECT 'HOURLY_DEMAND', COUNT(*) FROM HOURLY_DEMAND
+UNION ALL SELECT 'PAYMENT_SUMMARY', COUNT(*) FROM PAYMENT_SUMMARY;
+
+
+
+-- Query 1
+
+SELECT pickup_borough, pickup_zone, total_trips,
+       DENSE_RANK() OVER (ORDER BY total_trips DESC) AS overall_rank,
+       DENSE_RANK() OVER (PARTITION BY pickup_borough
+                          ORDER BY total_trips DESC) AS borough_rank
+FROM ZONE_DEMAND
+QUALIFY borough_rank <= 3
+ORDER BY pickup_borough, borough_rank;
+
+
+-- Query 2
+
+WITH d AS (
+  SELECT pickup_date, total_revenue,
+         LAG(total_revenue) OVER (ORDER BY pickup_date) AS prev_day_revenue
+  FROM DAILY_REVENUE
+)
+SELECT pickup_date, total_revenue, prev_day_revenue,
+       ROUND((total_revenue - prev_day_revenue) * 100
+             / NULLIF(prev_day_revenue, 0), 2) AS pct_change
+FROM d
+ORDER BY pickup_date;
+
+
+
+-- Query 3
+SELECT pickup_date, total_revenue,
+       SUM(total_revenue) OVER (ORDER BY pickup_date
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_revenue
+FROM DAILY_REVENUE
+ORDER BY pickup_date;
+
+
+
+-- Query 4
+
+SELECT day_num, day_of_week, pickup_hour, total_trips,
+       DENSE_RANK() OVER (PARTITION BY day_of_week
+                          ORDER BY total_trips DESC) AS hour_rank
+FROM HOURLY_DEMAND
+QUALIFY hour_rank = 1
+ORDER BY day_num;
+
+
+
+SELECT pickup_zone, pickup_borough, total_trips
+FROM TAXI_DB.GOLD.ZONE_DEMAND
+ORDER BY total_trips DESC
+LIMIT 5;
