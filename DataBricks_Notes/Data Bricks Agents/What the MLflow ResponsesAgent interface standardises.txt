@@ -1,0 +1,30 @@
+What the MLflow ResponsesAgent Interface Standardises
+This topic is related to Databricks, MLflow, and Agentic AI.
+
+
+
+1. What is MLflow?
+MLflow is an open-source platform used to manage the machine learning lifecycle, including experiment tracking, model management, evaluation, and deployment.
+
+In simple words, MLflow helps developers build, track, manage, and deploy machine learning models and AI applications.
+
+
+2. What is ResponsesAgent?
+ResponsesAgent is a standard interface in MLflow for building AI agents.
+
+It provides a common structure for how an agent receives user input, processes requests, interacts with tools, and returns responses.
+
+In simple words, different developers may build AI agents differently, but ResponsesAgent provides a common way for 
+those agents to communicate with applications and serving systems.
+
+
+
+3. What does ResponsesAgent standardise?
+It standardises the following things:
+Component	What it does
+Input format	How user questions are received
+Output format	How agent responses are returned
+Tool calling	How tool requests and tool results are represented
+Streaming	How responses are delivered in small chunks
+Message history	How intermediate messages are maintained
+Integration	How agents work with MLflow and Databricks services

@@ -1,0 +1,188 @@
+
+What is a SQL Warehouse in Databricks?
+
+Definition:
+
+A SQL Warehouse is a compute resource in Databricks used to execute SQL queries, analyze data, and generate reports.
+
+
+For example, suppose you have a table containing 10 lakh customer records.
+
+
+SELECT COUNT(*)
+FROM customers;
+
+
+
+
+1. Types of SQL Warehouses
+Databricks provides three main SQL Warehouse types.
+
+
+1. Classic SQL Warehouse
+
+Runs on Databricks-managed compute resources in your cloud account. It is suitable for standard SQL workloads and general BI queries.
+
+
+
+2. Serverless SQL Warehouse
+
+Databricks manages the compute infrastructure. It provides faster startup and automatic scaling, so you don't need to manage the underlying infrastructure.
+
+
+
+3. Pro SQL Warehouse
+
+Designed for advanced SQL workloads and integrations. It supports features such as query federation and additional Databricks SQL capabilities.
+
+
+
+
+Serverless SQL Warehouse
+______________________________________________________________________________________________________________________________________
+
+Definition
+
+A Serverless SQL Warehouse is a fully managed compute resource where Databricks automatically handles infrastructure management and scaling.
+
+
+Key features:
+
+Fast startup
+Automatic scaling
+Supports high query concurrency
+Intelligent workload management
+Optimized query execution
+
+Real-world example
+
+Imagine an e-commerce company using Databricks.
+
+The company has:
+
+50 data analysts
+20 Power BI reports
+Thousands of customer transactions
+
+
+Every analyst executes SQL queries throughout the day.
+
+
+SELECT
+    product_id,
+    SUM(sales_amount) AS total_sales
+FROM sales
+GROUP BY product_id;
+
+
+What happens?
+
+Analysts submit SQL queries.
+The Serverless SQL Warehouse processes them.
+Databricks adjusts compute resources according to workload demand.
+Analysts receive their query results.
+When to use?
+
+Business intelligence dashboards
+
+Large numbers of concurrent SQL queries
+
+Data analytics
+
+Workloads with fluctuating demand
+
+Remember: Serverless is generally the preferred choice for SQL analytics when available.
+
+
+
+
+
+Pro SQL Warehouse
+________________________________________________________________________________________________________________________________
+Definition
+
+A Pro SQL Warehouse is a Databricks SQL compute resource that supports Photon and Predictive IO, while providing compute within your cloud account.
+
+Unlike Serverless, it does not support Intelligent Workload Management.
+
+
+Real-world example
+
+Imagine a banking company.
+
+The company stores:
+
+Customer records in Databricks
+Transaction information in another database
+Financial information in an internal database
+
+The company needs to query data using a custom network configuration.
+
+For example:
+
+SELECT
+    customer_id,
+    SUM(transaction_amount) AS total_amount
+FROM bank_transactions
+GROUP BY customer_id;
+
+
+
+The company can use a Pro SQL Warehouse when its architecture requires custom networking to access databases in its cloud or on-premises environment.
+
+When to use?
+
+ When Serverless is unavailable in your region
+
+ When custom networking is required
+
+ When connecting to databases through a configured cloud network
+
+ 
+
+
+
+Classic SQL Warehouse
+_______________________________________________________________________________________________________________________________
+
+
+Definition
+
+A Classic SQL Warehouse is an entry-level Databricks SQL compute resource designed for basic SQL operations and interactive data exploration.
+
+It supports Photon but does not support Predictive IO or Intelligent Workload Management.
+
+Real-world example
+
+Imagine you're learning SQL in Databricks.
+
+You have a small employee table.
+
+emp_id	name	salary
+101	Ravi	30000
+102	Priya	40000
+103	Kiran	50000
+
+You execute:
+
+SELECT *
+FROM employees;
+ 
+
+Or:
+
+SELECT AVG(salary)
+FROM employees;
+
+A Classic SQL Warehouse can execute these queries.
+
+
+When to use?
+
+Basic SQL queries
+
+Interactive data exploration
+
+Workloads requiring only entry-level performance
+
+Remember: Classic provides fewer performance optimizations than Serverless and Pro.

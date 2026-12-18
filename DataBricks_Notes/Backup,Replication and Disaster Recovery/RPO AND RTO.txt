@@ -1,0 +1,57 @@
+Today we'll learn two important concepts used in Disaster Recovery (DR):
+1. RPO – Recovery Point Objective
+2. RTO – Recovery Time Objective
+
+Both are important for Data Engineers because companies need to decide how much data loss and downtime they can tolerate.
+
+
+1. What is RPO?
+RPO (Recovery Point Objective) means the maximum amount of data loss a company can tolerate, measured in time.
+
+Simple Telugu-English:
+
+Company data loss ayithe, maximum entha previous data varaku lose avvadaniki company ready ga undhi anedhi RPO.
+
+
+Example:
+
+Suppose:
+- Last successful backup: 10:00 AM
+- System failure: 11:00 AM
+- RPO: 15 minutes
+Company can tolerate losing only 15 minutes of data.
+
+So, a backup from 10:00 AM alone would not meet the 15-minute RPO target for an 11:00 AM failure. More frequent backups or replication would be needed.
+
+
+2. What is RTO?
+RTO (Recovery Time Objective) means the maximum acceptable time required to restore a system or service after a failure.
+
+Simple Telugu-English:
+
+System fail ayyaka, malli normal ga work cheyadaniki company maximum entha time allow chesthundhi anedhi RTO.
+
+Example:
+
+Suppose:
+- System failure: 11:00 AM
+- RTO: 30 minutes
+The company must restore its service by 11:30 AM.
+
+
+
+Real-time Databricks example
+Imagine an e-commerce company runs its order processing pipeline in Databricks.
+
+Company requirements:
+- RPO = 5 minutes
+- RTO = 30 minutes
+What does this mean?
+Situation	Expected result
+Data loss	Maximum 5 minutes of data
+System downtime	Maximum 30 minutes
+Recovery	Service restored within 30 minutes
+
+If the Databricks production environment fails at 2:00 PM:
+- Data recovery should not lose more than 5 minutes of data.
+- Production processing should resume by 2:30 PM.

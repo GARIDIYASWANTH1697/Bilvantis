@@ -1,0 +1,30 @@
+
+
+Databricks – What a Share and a Recipient Are
+Let's understand these two important terms in Delta Sharing with a simple real-world example.
+
+1. What is a Share?
+A Share is a collection of data objects (such as tables, views or other supported assets) that a data provider makes available to another organization.
+
+Example:
+
+Company A has a sales database containing:
+- Customer details
+- Product information
+- Sales transactions
+Company A creates a Share called sales_share and adds the required tables to it.
+
+The Share defines what data is available to share.
+
+
+2. What is a Recipient?
+A Recipient represents the person, organization or system that receives access to a Share.
+
+Example:
+- Company A creates a Share called sales_share.
+- Company B wants to access the sales data.
+- Company A creates a Recipient called company_b.
+- Company A grants company_b access to sales_share.
+Now Company B can access the shared data.
+
+The Recipient defines who can access the shared data.

@@ -1,0 +1,28 @@
+
+Where the Data Engineer Fits in an Agent Project
+This topic is related to Data Engineering, Generative AI, and Agentic AI.
+1. What is an Agent Project?
+An Agent Project is an AI-based application where an AI agent understands user requests, makes decisions, and uses tools or external systems to complete tasks.
+
+For example, imagine an e-commerce company building an AI customer support agent.
+
+A customer asks:
+
+"Show me the total sales for December and identify the top-selling products."
+
+The AI agent needs access to reliable sales data to answer this question.
+
+This is where the Data Engineer plays an important role.
+
+
+
+2. What does a Data Engineer do in an Agent Project?
+A Data Engineer prepares and manages the data that an AI agent needs.
+
+The main responsibilities include:
+1. Data Ingestion: Collect data from databases, APIs, CSV files, and other sources.
+2. Data Cleaning: Remove duplicates, handle missing values, and correct inconsistent records.
+3. Data Transformation: Convert raw data into structured and meaningful formats.
+4. Data Storage: Store processed data in Delta tables or a Data Warehouse.
+5. Data Quality: Ensure the data is accurate, complete, and reliable.
+6. Data Access: Make data available to AI agents through SQL queries, APIs, or approved tools.

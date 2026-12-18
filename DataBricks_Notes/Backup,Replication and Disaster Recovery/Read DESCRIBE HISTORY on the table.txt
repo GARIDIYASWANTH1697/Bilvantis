@@ -1,0 +1,82 @@
+
+1. What is DESCRIBE HISTORY?
+DESCRIBE HISTORY is a Delta Lake command used to view the history of changes made to a Delta table.
+
+In a Simple Way:
+
+Suppose you have a customers table. Every time you insert, update, delete or overwrite records, Delta Lake maintains transaction history.
+
+Using DESCRIBE HISTORY, we can identify:
+- What operation was performed?
+- When was it performed?
+- Which user performed it?
+- Which table version was created?
+- How many records were affected (when available)?
+
+Syntex
+_________
+
+DESCRIBE HISTORY table_name;
+
+
+example 
+DESCRIBE HISTORY customers;
+
+
+To see only latest 5 opeartions
+
+DESCRIBE HISTORY customers LIMIT 5;
+
+
+
+step-1 : Create a table
+
+CREATE TABLE day1_customers (
+    customer_id INT,
+    customer_name STRING,
+    city STRING
+)
+USING DELTA;
+
+
+
+
+step-2 : Insert values
+
+INSERT INTO day1_customers VALUES
+(1, 'Ravi', 'Hyderabad'),
+(2, 'Kiran', 'Bangalore'),
+(3, 'Arjun', 'Chennai');
+
+
+
+step-3:update a record
+
+UPDATE day1_customers
+SET city = 'Mumbai'
+WHERE customer_id = 2;
+
+
+
+step-4:Delete a Record
+
+DELETE FROM day1_customers
+WHERE customer_id = 3;
+
+
+
+step-5 : Read the table History
+DESCRIBE HISTORY day1_customers;
+
+
+
+
+Step 6: Read an older version
+Suppose you want to see the table data before the DELETE operation.
+
+First, identify the version number using DESCRIBE HISTORY.
+
+Then execute:
+
+SELECT *
+FROM day1_customers VERSION AS OF 2;

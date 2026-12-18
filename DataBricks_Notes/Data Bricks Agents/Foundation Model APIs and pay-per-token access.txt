@@ -1,0 +1,167 @@
+
+
+1. What are Foundation Models?
+
+Definition:
+
+A Foundation Model is an AI model trained on large amounts of data that can perform different tasks, such as:
+
+Answering questions
+Generating text
+Summarizing documents
+Translating languages
+Writing code
+
+For example, Llama is a foundation model family.
+
+Simple example
+
+Imagine you ask an AI model:
+
+Input:
+
+Explain what a Data Engineer does.
+
+Output:
+
+A Data Engineer builds and maintains data pipelines that collect, transform, and store data.
+
+The foundation model generates this response.
+
+
+
+
+
+2. What are Foundation Model APIs in Databricks?
+
+Definition:
+
+Foundation Model APIs allow developers to access and use AI models hosted by Databricks through API requests without deploying or managing the models themselves.
+
+Databricks provides model-serving endpoints that applications can call to generate responses.
+
+
+Real-world example
+
+Imagine you're working for an e-commerce company.
+
+Your company wants to build an AI Customer Support Chatbot.
+
+A customer asks:
+
+
+Where is my order?
+
+The application sends the customer's question, along with relevant order information, to an AI model.
+
+The model generates a response:
+
+Your order has been shipped and is expected to arrive tomorrow.
+
+This is an illustrative response. A real application must retrieve the customer's actual order information.
+
+How it works
+Customer asks a question.
+Application sends the question to the Foundation Model API.
+The AI model processes the input.
+The model generates a response.
+The application displays the response.
+
+Important: You don't need to train a foundation model from scratch to build this chatbot.
+
+
+
+
+
+3. What is Pay-per-Token Access?
+
+Definition:
+
+Pay-per-token is a pricing model in which you pay based on the number of tokens processed when using a foundation model.
+
+Databricks provides pay-per-token access as an easy way to get started with Foundation Model APIs.
+
+First, what is a token?
+
+A token is a unit of text processed by an AI model.
+
+For example:
+
+Input:
+
+What is Databricks?
+
+Output:
+
+Databricks is a unified data and AI platform.
+
+Both input and output consume tokens.
+
+Tokens are not necessarily equivalent to complete words.
+
+Example: Token billing
+
+Suppose your chatbot processes:
+
+Input tokens: 100
+Output tokens: 200
+
+Total tokens = 300
+
+For this example, assume the following hypothetical prices:
+
+Token Type	Tokens Used	Example Rate
+Input	100	$1 per million tokens
+Output	200	$2 per million tokens
+
+Input cost:
+
+100 ÷ 1,000,000 × $1 = $0.0001
+
+Output cost:
+
+200 ÷ 1,000,000 × $2 = $0.0004
+
+Total cost = $0.0005
+
+These rates are illustrative, not actual Databricks prices.
+
+Actual charges depend on the selected model and applicable pricing.
+
+Databricks API responses provide usage information, including input and generated token counts.
+
+
+
+
+
+4. Real-World Example: AI Chatbot
+
+Imagine your company has 10,000 customers.
+
+You develop an AI chatbot using Databricks Foundation Model APIs.
+
+Customer 1
+
+Question:
+
+What is the return policy?
+
+AI generates a response.
+
+Customer 2
+
+Question:
+
+How can I cancel my order?
+
+AI generates another response.
+
+Customer 3
+
+Question:
+
+How do I track my delivery?
+
+AI generates another response.
+
+With pay-per-token access, your organization is billed according to token consumption rather than reserving dedicated model-serving capacity.

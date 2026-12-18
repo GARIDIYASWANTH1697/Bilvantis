@@ -1,0 +1,135 @@
+
+We will use this table to understand all six dimensions.
+
+
+1. Completeness – Checking missing data
+Meaning: Completeness checks whether required values are present or missing in a dataset.
+
+Example: Every order must have a customer_id. If customer_id is NULL, that record has missing information.
+
+Databricks SQL:
+
+
+SELECT *
+FROM orders
+WHERE customer_id IS NULL;
+
+Expected result: Order ID 103.
+
+
+
+
+2. Accuracy – Checking correctness
+Meaning: Accuracy checks whether the values in our dataset match the actual real-world information.
+
+Example: Our orders table shows an order amount of ₹1,200, but the payment gateway records ₹1,150.
+
+We need to compare two datasets.
+
+
+SELECT
+    o.order_id,
+    o.amount AS order_amount,
+    p.payment_amount
+FROM orders o
+JOIN payments p
+    ON o.order_id = p.order_id
+WHERE o.amount <> p.payment_amount;
+
+Expected result: Orders where the recorded amount differs from the payment amount.
+
+
+
+
+3. Consistency – Checking agreement between datasets
+Meaning: Consistency checks whether two places containing the same business information agree with each other.
+
+Example: An order header table shows ₹1,200, but the total of its order line items is ₹1,150.
+
+Databricks SQL:
+
+
+SELECT
+    o.order_id,
+    o.amount,
+    SUM(oi.quantity * oi.unit_price) AS line_total
+FROM orders o
+JOIN order_items oi
+    ON o.order_id = oi.order_id
+GROUP BY o.order_id, o.amount
+HAVING o.amount <> SUM(oi.quantity * oi.unit_price);
+
+Expected result: Orders where the header amount and order line total do not match.
+
+
+
+
+4. Timeliness – Checking data freshness
+Meaning: Timeliness checks whether the data is updated and available when the business needs it.
+
+Example: A company expects its orders table to receive new records every day. But the latest record is from three days ago.
+
+Databricks SQL:
+
+SELECT
+    MAX(order_date) AS latest_order_date
+FROM orders;
+
+
+To identify records older than one day:
+
+SELECT *
+FROM orders
+WHERE order_date < DATE_SUB(CURRENT_DATE(), 1);
+
+
+
+
+
+
+
+5. Validity – Checking business rules
+Meaning: Validity checks whether data follows predefined rules, formats and allowed values.
+
+Example: An order amount should be greater than zero, and order status should be one of the approved values.
+
+Databricks SQL:
+
+SELECT *
+FROM orders
+WHERE amount <= 0
+   OR order_status NOT IN (
+       'Completed',
+       'Pending',
+       'Cancelled'
+   );
+
+Expected result: Records that violate the business rules.
+
+
+
+
+
+6. Uniqueness – Checking duplicate records
+Meaning: Uniqueness checks whether records that should appear only once are duplicated.
+
+Example: Every order_id should be unique in the orders table. If the same order ID appears multiple times, it indicates a possible duplicate.
+
+Databricks SQL:
+
+
+
+SELECT
+    order_id,
+    COUNT(*) AS total_count
+FROM orders
+GROUP BY order_id
+HAVING COUNT(*) > 1;
+
+
+Expected result: Order IDs appearing more than once.
+
+
+
+
+

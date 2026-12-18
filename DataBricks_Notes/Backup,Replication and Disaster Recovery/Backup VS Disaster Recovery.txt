@@ -1,0 +1,90 @@
+Backup and Disaster Recovery are not the same. Both protect business data and workloads, 
+but they solve different problems.
+
+Imagine an e-commerce company stores customer and order data in Databricks.
+- Someone accidentally deletes a customer table.
+- A cloud region suddenly becomes unavailable.
+
+How do we handle these two situations? That's where Backup and Disaster Recovery come in.
+
+
+1. What is Backup?
+Backup means creating a copy of data or configurations so that we can restore them when something is accidentally deleted,
+corrupted or lost.
+
+Example:
+
+Suppose your Databricks table contains 10,000 customer records.
+
+Someone accidentally deletes the table.
+
+If you have a backup, you can restore the data from that backup.
+
+Simple flow:
+
+Original Data → Backup Copy → Data Loss → Restore Backup
+
+
+
+2. What is Disaster Recovery?
+Disaster Recovery means restoring the entire data platform or critical services after a major failure.
+
+Example:
+
+Your company's Databricks production environment runs in one cloud region.
+
+Suddenly, that region becomes unavailable.
+
+Your company has:
+- A secondary Databricks workspace.
+- Replicated data in another region.
+- Replicated job and configuration definitions.
+The team activates the secondary environment and restores production operations.
+
+This is Disaster Recovery.
+
+
+
+
+How do we implement Backup in Databricks?
+
+By Using
+
+Practical example 1: Delta Clone
+
+CREATE TABLE company.sales.customers_backup
+DEEP CLONE company.sales.customers;
+
+
+What happens?
+- Original table remains unchanged.
+- A separate cloned table is created.
+- We can use the clone for recovery or testing.
+
+Note: A clone in the same environment is not automatically an independent disaster-recovery backup.
+
+
+
+
+
+
+Practical example 2: Delta Time Travel
+Suppose someone accidentally modifies your customer table.
+
+First, check its history:
+
+DESCRIBE HISTORY company.sales.customers;
+
+
+You can see previous versions of the table.
+
+Suppose version 5 contains the correct data. You can restore it:
+
+
+RESTORE TABLE company.sales.customers
+TO VERSION AS OF 5;
+
+
+This restores the table to its earlier state, provided the required Delta history and data files are still available.
+
+Important: Time Travel is useful for recovering from accidental changes, but it is not a substitute for an independent backup.

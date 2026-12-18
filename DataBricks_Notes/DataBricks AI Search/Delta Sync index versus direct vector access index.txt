@@ -1,0 +1,40 @@
+Delta Sync Index vs Direct Vector Access Index (Databricks)
+
+Both are types of AI Search / Vector Search indexes in Databricks. They help AI applications find relevant information using vector embeddings.
+
+The main difference is how data gets into the index and how it gets updated.
+
+
+1. Delta Sync Index
+Definition: A Delta Sync Index automatically synchronizes data from a source Delta table into a Vector Search index.
+
+In simple words, whenever the source Delta table changes, the index can be updated automatically or through a triggered sync.
+
+Example:
+
+Suppose you have an employee table:
+Employee ID	Name	Department
+101	Ravi	IT
+102	Kumar	HR
+103	Priya	Finance
+
+You create a Delta Sync Index using this table.
+- Initially, all three records are synchronized.
+- You add a new employee, ID 104.
+- The index gets updated through its configured sync process.
+
+
+
+2. Direct Vector Access Index
+Definition: A Direct Vector Access Index allows developers to directly insert, update, and delete vectors and metadata using REST APIs or the Python SDK.
+
+In simple words, you control when and how data is added or updated in the index.
+
+Example:
+
+Suppose you generate embeddings for employee documents.
+
+You directly send the records and embedding vectors to the index.
+- Insert employee information using an API.
+- Update existing employee information using an API.
+- Delete unwanted records using an API.

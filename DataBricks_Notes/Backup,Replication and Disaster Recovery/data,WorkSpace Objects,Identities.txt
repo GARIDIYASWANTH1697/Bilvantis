@@ -1,0 +1,87 @@
+
+What Needs Recovering?
+In Databricks Disaster Recovery, recovering only data is not enough.
+
+Suppose your company's primary Databricks workspace becomes unavailable.
+You create a secondary workspace, but it has no notebooks, jobs, users or permissions.
+
+Can your Data Engineering team continue working? No.
+
+
+That's why we need to recover three important areas:
+1. Data
+2. Workspace Objects
+3. Identities
+
+
+
+
+1. Data Recovery
+Meaning: Recovering the actual business data used by Databricks.
+
+Examples:
+- Delta tables
+- CSV files
+- Parquet files
+- JSON files
+- Data stored in cloud storage
+
+If the underlying data is lost or corrupted, you need to recover it using an appropriate backup or replication strategy.
+
+How can we recover data?
+- Cloud storage backup.
+- Cross-region data replication.
+- Delta Lake Time Travel (when history and files are available).
+- Restore from independent backups.
+
+
+
+2. Workspace Objects Recovery
+Meaning: Recovering the objects and configurations created inside a Databricks workspace.
+
+Examples:
+- Notebooks
+- Jobs and Workflows
+- Pipelines
+- Queries and dashboards
+- Repos and configurations
+
+
+Real-time example:
+
+Imagine you created a PySpark notebook that transforms customer data.
+
+Your primary workspace becomes unavailable.
+
+Even if your customer data is safe, without the notebook and job configurations, your pipeline cannot easily run again.
+
+How can we recover workspace objects?
+- Git integration for notebook source code.
+- Databricks Asset Bundles for deployment.
+- Terraform for infrastructure and workspace configuration.
+- Export and backup supported workspace objects.
+
+
+
+3. Identities Recovery
+Meaning: Recovering users, groups, service principals and their access permissions.
+
+Examples:
+- Users – Data Engineers, Data Analysts.
+- Groups – Engineering Team, Analytics Team.
+- Service Principals – Identities used by applications and automated jobs.
+- Permissions – Who can access notebooks, tables and jobs.
+Real-time example:
+
+Suppose your company has 10 Data Engineers.
+
+Each engineer has different permissions.
+
+If the primary workspace fails and you create a secondary workspace,
+you must ensure the correct users, groups and access permissions are available there too.
+
+How can we recover identities?
+- SCIM provisioning and synchronization.
+- Identity federation.
+- Recreating or synchronizing groups and users.
+- Restoring access permissions and entitlements.

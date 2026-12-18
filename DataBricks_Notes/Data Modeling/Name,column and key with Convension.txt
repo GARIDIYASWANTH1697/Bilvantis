@@ -1,0 +1,71 @@
+
+1.What does Naming Convention mean?
+Naming Convention means following standard rules while naming database tables, columns, and keys.
+
+
+
+In real-time projects, multiple data engineers work on the same database.
+So, everyone should follow the same naming style to avoid confusion.
+
+
+
+
+2. Table Naming Conventions
+We generally use prefixes to identify the purpose of each table.
+Table name	Meaning
+fact_sales	Sales transaction data
+dim_customer	Customer details
+dim_product	Product details
+dim_date	Date-related information
+stg_customers	Staging customer data
+
+
+
+
+Why use prefixes?
+
+Table name chudagane adi Fact table aa, Dimension table aa, Staging table aa ani easy ga identify cheyochu.
+3. Column Naming Conventions
+Use meaningful column names instead of short or confusing names.
+Avoid	Recommended
+cid	customer_id
+cname	customer_name
+amt	sales_amount
+dt	order_date
+qty	quantity
+
+Important: Use lowercase letters and underscores. This style is called snake_case.
+
+
+
+4. Key Naming Conventions
+Keys help us connect different tables.
+
+Let's consider two tables.
+
+dim_customer
+customer_id (PK)	customer_name	city
+101	Ravi	Hyderabad
+102	Kumar	Bangalore
+
+
+fact_sales
+sales_id (PK)	customer_id (FK)	amount
+1	101	5000
+2	102	3000
+
+
+- PK (Primary Key): Uniquely identifies each record in a table.
+- FK (Foreign Key): Connects one table with another table.
+Here, customer_id is the Primary Key in dim_customer and Foreign Key in fact_sales.
+5. Real-time project example
+Imagine you are working as a Data Engineer in an e-commerce company.
+
+
+Your team follows these naming conventions:
+- fact_orders → Order transactions.
+- dim_customers → Customer information.
+- dim_products → Product information.
+- order_id → Primary key of orders.
+- customer_id → Customer identifier.
+This makes the database easier to understand, maintain, and collaborate on.

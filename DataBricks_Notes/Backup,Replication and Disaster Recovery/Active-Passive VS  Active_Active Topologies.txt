@@ -1,0 +1,93 @@
+TOPOLOGY means how different systems, servers or components are arranged and connected to provide a service.
+
+
+In Databricks, Active-Passive and Active-Active topologies are mainly discussed in the context of Disaster Recovery (DR), 
+High Availability (HA), and multi-region architecture.
+
+
+Why do we need them?
+
+Imagine a company runs its Data Engineering workloads in a Databricks workspace in one cloud region. Suddenly, that region becomes unavailable.
+
+What happens to the company's data pipelines?
+
+To avoid major business interruptions, companies design architectures such as Active-Passive and Active-Active.
+
+
+
+1. Active-Passive Topology(Primary + StandBY)
+
+Active-Passive means:
+- One environment is Active.
+- Another environment is Passive (Standby).
+- Active environment handles normal production workloads.
+- Passive environment stays ready for disaster recovery.
+
+Example:
+
+Suppose an e-commerce company has two Databricks workspaces:
+Region	Status	Purpose
+East US	Active	Runs production jobs
+West US	Passive	Standby for disaster recovery
+
+Normal situation:
+1. Data pipelines run in East US.
+2. Data and workspace configurations are replicated to West US.
+3. West US waits for a disaster.
+Disaster situation:
+
+Suppose East US becomes unavailable.
+1. Production jobs stop working in East US.
+2. IT team initiates failover.
+3. West US becomes Active.
+4. Production workloads restart in West US.
+This process is called Failover.
+
+Advantages
+- Lower operational cost.
+- Easier to manage.
+- Less complexity.
+
+Disadvantages
+- Recovery takes time.
+- Some recent changes may be lost depending on replication.
+- Standby environment must be activated and scaled.
+
+
+
+2. Active-Active Topology(Both Environments are Active)
+
+Active-Active means both environments run production workloads simultaneously.
+
+Example:
+
+Same e-commerce company:
+Region	Status	Purpose
+East US	Active	Runs production jobs
+West US	Active	Also runs production jobs
+
+Normal situation:
+1. Both regions process data.
+2. Workloads run in parallel.
+3. Data is continuously or near-continuously synchronized.
+4. Both environments serve production traffic.
+
+Disaster situation:
+
+Suppose East US becomes unavailable.
+1. West US is already running.
+2. Traffic is redirected to West US.
+3. Business operations continue with less interruption.
+
+
+Advantages
+- Faster recovery.
+- Less downtime.
+- Both regions are utilized.
+
+
+Disadvantages
+- Higher cost.
+- More complex architecture.
+- Data synchronization is challenging.
+- Duplicate processing must be controlled.

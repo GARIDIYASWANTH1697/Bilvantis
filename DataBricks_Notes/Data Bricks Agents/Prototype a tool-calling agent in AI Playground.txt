@@ -1,0 +1,140 @@
+
+
+1. What is an AI Agent?
+_________________________________________________________________________________________
+
+
+Definition:
+
+An AI Agent is an AI-powered system that can understand user requests, decide what actions are needed, and use available tools to complete tasks.
+
+Simple example:
+
+You ask an AI:
+
+What is 25 × 48?
+
+A normal AI chatbot might generate the answer using its language model.
+
+A tool-calling AI agent can use a calculator or Python tool to perform the calculation.
+
+Result: 1200
+
+The important difference is that the agent can use an external tool instead of relying only on its generated response.
+
+
+
+
+2. What Is a Tool-Calling Agent?
+_________________________________________________________________________________________
+Definition:
+
+A Tool-Calling Agent is an AI agent that can select and invoke external tools, functions, or APIs to complete a user's request.
+
+These tools can retrieve external data, execute code, or perform other operations.
+
+Real-world example
+
+Imagine you are working as a Data Engineer in an e-commerce company.
+
+Your company has an AI assistant.
+
+A manager asks:
+
+Calculate the total sales for these five orders: 1000, 2000, 3000, 4000, and 5000.
+
+The agent performs three actions:
+
+Understands that the user wants total sales.
+Selects a Python calculation tool.
+Uses the tool to calculate the result.
+
+Output:
+
+Total Sales = 15000
+
+
+The AI agent uses a tool to complete the task.
+
+
+
+
+
+3. What Is AI Playground?
+________________________________________________________________________________________
+
+Definition:
+
+AI Playground is an interactive environment in Databricks where developers can test large language models, enter prompts,
+compare responses, and experiment with tool-calling capabilities.
+
+It provides a chat interface for interacting with supported AI models.
+
+Example
+
+You open Databricks AI Playground.
+
+Enter:
+
+Explain incremental loading in data engineering.
+
+
+The selected AI model generates an explanation.
+
+You can also configure tools to test how the model uses them.
+
+
+
+
+
+4. How to Prototype a Tool-Calling Agent in AI Playground
+_________________________________________________________________________________________________
+
+Let's practice using your Databricks workspace.
+
+Step 1: Open AI Playground
+Log in to your Databricks workspace.
+Find AI/ML in the left navigation.
+Select Playground.
+Step 2: Select an AI Model
+
+Choose a model labeled:
+
+Tools enabled
+
+This indicates that the model supports tool calling.
+
+Step 3: Add a Tool
+Select Tools.
+Click + Add tool.
+Choose the Unity Catalog function:
+system.ai.python_exec
+
+
+This built-in function allows the agent to execute Python code.
+
+Note: This tool can execute arbitrary Python code, so use it only with trusted prompts and appropriate permissions.
+
+Step 4: Enter a Prompt
+
+Type:
+
+Use Python to calculate the sum of these sales:
+1000, 2000, 3000, 4000, 5000.
+
+Step 5: Understand What Happens
+
+The expected workflow is:
+
+The AI model receives your question.
+It identifies that a calculation is required.
+It calls the Python execution tool.
+The tool executes the calculation.
+The model uses the result to answer.
+
+Expected output:
+
+Total Sales = 15000
+
+
+You have now tested the basic idea of a tool-calling agent!

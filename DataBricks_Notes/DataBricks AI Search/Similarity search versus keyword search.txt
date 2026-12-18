@@ -1,0 +1,25 @@
+Similarity Search versus Keyword Search
+
+1. Keyword Search:
+- Keyword search finds information based on exact words or matching keywords.
+- Example: If you search for "car", it looks for records containing the word "car".
+
+2. Similarity Search:
+- Similarity search finds information based on the meaning and context of the query.
+- Example: If you search for "car", it can also find related information like "vehicle" or "automobile".
+
+
+Key Differences
+
+Keyword Search	                       Similarity Search
+Matches exact words	                 Matches meaning
+Based on text matching	                 Based on vector embeddings
+May miss synonyms	                 Can identify similar meanings
+Useful for exact searches	         Useful for semantic searches
+Real-time example
+
+Suppose your document contains:
+
+"Employees can request vacation through the HR portal."
+- Keyword search: Searching "vacation" finds the document.
+- Similarity search: Searching "How can I apply for leave?" can also find the document because the meaning is similar.

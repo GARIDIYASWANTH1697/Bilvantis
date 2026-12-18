@@ -1,0 +1,46 @@
+Query an index with similarity_search in Databricks
+
+Let's understand this concept in simple Telugu-English, step by step.
+
+1. What is similarity_search?
+similarity_search is used to search for information based on meaning (similarity), not just exact keywords.
+
+For example, imagine you have stored documents in a Databricks Vector Search index.
+
+One document contains:
+"Employees can apply for leave through the HR portal."
+
+Now, you ask:
+"How can I request time off?"
+
+Even though the words are different, the meaning is similar.
+
+similarity_search finds the relevant document.
+
+
+
+
+Python code example
+
+In Databricks, you can query a Vector Search index using the similarity_search() method.
+
+
+from databricks.vector_search.client import VectorSearchClient
+
+# Create Vector Search client
+vsc = VectorSearchClient()
+
+# Connect to existing index
+index = vsc.get_index(
+    endpoint_name="my_endpoint",
+    index_name="my_catalog.my_schema.my_index"
+)
+
+# Search for similar information
+results = index.similarity_search(
+    query_text="How can I request leave?",
+    columns=["id", "text"],
+    num_results=3
+)
+
+print(results)

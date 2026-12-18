@@ -1,0 +1,55 @@
+Databricks – Data Sharing, Open Sharing and Clean Rooms
+
+
+Topic 1: Provider and Recipient in Open Sharing (Delta Sharing)
+First, let's understand what Delta Sharing means.
+
+
+
+1. What is Delta Sharing?
+Delta Sharing is an open protocol used to securely share data between different organizations, teams or platforms without directly copying the data.
+
+Simple example:
+
+Imagine two companies:
+- Company A – Retail company that owns customer and sales data.
+- Company B – Analytics company that wants to analyse the sales data.
+Company A can share selected data with Company B using Delta Sharing.
+
+
+
+
+2. Provider
+Provider means the person or organization that owns and shares the data.
+
+Example: Company A owns a sales table containing customer orders, product details and sales amounts.
+
+The provider:
+- Owns the original data.
+- Selects which tables or data to share.
+- Creates a data share.
+- Grants access to recipients.
+
+Remember: Provider = Data owner / Data sharer.
+
+
+
+3. Recipient
+Recipient means the person or organization that receives access to the shared data.
+
+Example: Company B receives permission to access Company A's shared sales data.
+
+The recipient:
+- Accepts or uses the shared data.
+- Accesses only the data permitted by the provider.
+- Can analyse the shared data using supported tools.
+- Does not need to own or directly copy the provider's original data.
+Remember: Recipient = Data receiver / Data consumer.
+
+
+4. How Provider and Recipient work together
+There are three important components:
+Component	Responsibility
+Provider	Owns and shares data
+Share	        Groups the tables being shared
+Recipient	Receives access to shared data

@@ -1,0 +1,74 @@
+
+
+
+Row Counts as the First Reconciliation Check
+
+Row count reconciliation means comparing the number of records between two tables or datasets to check whether data has been transferred correctly.
+
+It is one of the first and simplest data quality checks performed in a data pipeline.
+
+
+
+1. Why do we use it?
+
+- To verify that all records are transferred from source to target.
+- To identify missing or extra records.
+- To detect data loss during ETL/ELT processes.
+- To ensure source and target data consistency.
+
+
+
+2. Practical example
+
+Imagine we are transferring customer data from a source table to a target table.
+
+| Table        | Row count |
+| ------------ | --------- |
+| Source table | 1,000     |
+| Target table | 1,000     |
+
+Reconciliation passed
+
+Both tables have the same number of records.
+
+Now consider:
+
+| Table        | Row count |
+| ------------ | --------- |
+| Source table | 1,000     |
+| Target table | 950       |
+
+Reconciliation failed
+
+There are 50 missing records in the target table.
+
+
+
+3. SQL practice in Databricks
+
+```
+-- Check source count
+SELECT COUNT(*) FROM source_customers;
+
+-- Check target count
+SELECT COUNT(*) FROM target_customers;
+```
+
+You can compare the results to identify differences.
+
+
+
+4. Important point
+
+**Same row counts do not always mean the data is correct.**
+
+For example, the source may contain customer IDs 1–100, while the target contains different customer IDs but also has 100 rows.
+
+Therefore, after row count reconciliation, we should also validate:
+
+- Duplicate records.
+- Missing records.
+- NULL values.
+- Data mismatches.
+
+

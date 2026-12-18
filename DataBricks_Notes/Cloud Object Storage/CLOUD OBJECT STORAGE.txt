@@ -1,0 +1,82 @@
+
+Cloud Object Storage
+Topic: Object Storage as the Data Lake Layer Under Databricks
+
+This is an important topic for Data Engineers because Databricks doesn't store all the actual data inside the workspace or notebook. 
+It commonly uses cloud object storage as the underlying data storage layer.
+
+
+1. What is Cloud Object Storage?
+Cloud Object Storage is a storage service used to store large amounts of data as objects in the cloud.
+
+Simple Telugu-English:
+
+Manam computer lo files store chestham kada.Alage companies huge amounts of data ni cloud lo store chesthayi.Dheenine Cloud Object Storage antaru.
+
+
+EXAMPLES:
+
+Amazon S3
+
+Azure Data Lake Storage Gen2 (ADLS)
+
+Google Cloud Storage (GCS)
+
+
+
+
+
+2. What is Object Storage?
+Object Storage stores data in the form of objects, rather than traditional database rows or file-system blocks.
+
+Each object generally contains:
+1. Data – Actual file content.
+2. Metadata – Information about the file.
+3. Unique identifier – Used to identify and locate the object.
+Example:
+
+Suppose an e-commerce company stores customer data.
+
+customer_data/
+    customers.csv
+    orders.parquet
+    products.json
+    transactions.csv
+
+Each file can be stored as an object in cloud storage.
+
+
+
+
+
+3. What is a Data Lake?
+A Data Lake is a centralized storage repository that holds large amounts of raw and processed data in different formats.
+
+For example, a company stores:
+- CSV files
+- JSON files
+- Parquet files
+- Images
+- Logs
+- Transaction data
+Cloud object storage commonly acts as the physical storage foundation of this Data Lake.
+
+
+
+
+
+
+4. How does Cloud Object Storage work with Databricks?
+This is the most important part of today's topic.
+
+Databricks uses cloud object storage to store the actual data, while Databricks compute processes that data.
+
+Let's understand the flow:
+1. Data comes from different sources.
+2. Data is stored in cloud object storage.
+3. Databricks reads the stored data.
+4. Apache Spark processes and transforms the data.
+5. Processed data is written back to cloud object storage.
+Remember: Storage stores data. Compute processes data.
+
+

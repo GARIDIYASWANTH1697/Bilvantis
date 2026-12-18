@@ -1,0 +1,37 @@
+
+Databricks – What the Marketplace Is and Who Lists on It
+Let's understand this topic with a real-world example.
+
+1. What is Databricks Marketplace?
+
+Databricks Marketplace is a platform where organizations can discover, access and share data products, AI models, notebooks and other data-related assets.
+
+Think of it like an online shopping marketplace, but instead of purchasing physical products, users discover and access data products.
+
+Example:
+
+Suppose your company needs weather data for a data engineering project.
+
+Instead of collecting all weather information yourself, you can search for a weather dataset in Databricks Marketplace and access it from a provider.
+
+2. Who lists on Databricks Marketplace?
+There are two important roles:
+
+1. Providers (Data Publishers)
+- Organizations or individuals who publish data products on the Marketplace.
+- They make datasets, AI models and other assets available.
+- Example: A weather data company publishes weather information.
+
+2. Consumers (Data Users)
+- Organizations or individuals who discover and use published data products.
+- They can find suitable datasets for their business requirements.
+- Example: A retail company accesses weather data to analyze its sales patterns.
+
+
+Real-world example
+Imagine:
+- Company A is a weather data provider.
+- Company A lists weather datasets on Databricks Marketplace.
+- Company B is a retail company.
+- Company B discovers and accesses the weather dataset.
+- Company B analyzes how weather conditions affect product sales.

@@ -1,0 +1,22 @@
+Data Modeling: Pick a sensible type for money, dates and identifiers
+When designing a table in Databricks, we must choose the correct data type for each column based on the kind of data it stores.
+
+
+1. Money – DECIMAL
+- Use DECIMAL to store financial values such as salary, price and revenue.
+- It maintains exact precision and avoids floating-point rounding issues.
+- Example: salary DECIMAL(10,2).
+
+
+
+2. Dates – DATE / TIMESTAMP
+- Use DATE when we need only the date (year, month and day).
+- Use TIMESTAMP when we need both date and time.
+- Example: order_date DATE, created_at TIMESTAMP.
+
+
+
+3. Identifiers – INT / BIGINT / STRING
+- Use INT or BIGINT for numeric identifiers.
+- Use STRING when identifiers contain letters, special characters or leading zeros.
+- Example: customer_id BIGINT, employee_code STRING.

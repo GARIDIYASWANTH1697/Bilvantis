@@ -1,0 +1,41 @@
+Facts and Dimensions in a Sales Example
+In a Data Warehouse, Facts and Dimensions are used to organize business data and make analysis easier.
+
+
+1. What is a Fact?
+A Fact represents measurable business data (numbers). It tells us what happened in a business.
+
+Examples:
+- Sales amount
+- Quantity sold
+- Discount
+- Profit
+
+
+2. What is a Dimension?
+A Dimension provides descriptive information about the facts. It helps us understand the sales data.
+
+Examples:
+- Customer name
+- Product name
+- Store location
+- Sales date
+
+
+3. Real-time Sales Example
+Imagine an online shopping company.
+
+Sales Fact Table
+Order ID	Product ID	Customer ID	Quantity	Sales Amount
+101	             P01	     C01	   2	          ₹2,000
+102	             P02	     C02	   1	          ₹1,500
+103	             P01	     C03	   3	          ₹3,000
+
+
+
+Dimension Tables
+Dimension	         Example information
+Product	           Product ID, Product Name, Category
+Customer	   Customer ID, Name, City
+Date	           Date, Month, Year
+Store	           Store ID, Store Name, Location

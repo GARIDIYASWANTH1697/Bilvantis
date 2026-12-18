@@ -1,0 +1,36 @@
+
+An Embedding as a Vector Stored per Chunk
+
+This concept is related to Generative AI, RAG (Retrieval-Augmented Generation), and Vector Search.
+
+
+1. What is an Embedding?
+An Embedding is a numerical representation of text, images, or other data in the form of a vector (a list of numbers).
+
+In simple words, an embedding converts text into numbers so that computers can understand and compare the meaning of information.
+
+For example:
+- "I love learning Python."
+- "Python is interesting to learn."
+These sentences use different words, but their meanings are similar. Embeddings help represent that similarity mathematically.
+
+
+2. What is a Vector?
+A vector is simply a list of numerical values.
+
+For example:
+
+[0.25, 0.67, 0.89, 0.12]
+
+
+This is a simplified example of an embedding vector.
+
+An embedding model converts a piece of text into a vector containing many numbers. The actual vector dimensions depend on the embedding model.
+
+
+
+
+3. What does Stored per Chunk mean?
+Before generating embeddings, large documents are usually divided into smaller pieces called Chunks.
+
+Each chunk is converted into its own embedding vector and stored in a vector database or vector search index.

@@ -1,0 +1,27 @@
+
+Create an AI Search Endpoint (Databricks)
+This topic is related to Generative AI, RAG (Retrieval-Augmented Generation), Embeddings, and Vector Search.
+
+
+1. What is an AI Search Endpoint?
+An AI Search Endpoint in Databricks is a managed service that allows applications to search and retrieve relevant information from a Vector Search index.
+
+In simple words, an AI Search Endpoint helps an AI application find relevant information from stored documents based on the meaning of a user's question.
+
+For example, imagine a company has thousands of employee policy documents. Instead of manually searching every document, an AI application can use an endpoint to retrieve relevant information.
+
+
+
+
+2. What is an Endpoint?
+An endpoint is a service address through which an application can access a particular service.
+
+In Databricks, a Vector Search endpoint provides the infrastructure needed to create and query Vector Search indexes.
+
+Important: The endpoint and the index are different.
+- Endpoint = Provides the search infrastructure.
+- Index = Stores searchable data, including embeddings and metadata.
+
+
+3. How to create an AI Search Endpoint?
+You can create it using the Databricks UI.

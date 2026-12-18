@@ -1,0 +1,47 @@
+
+Full Load vs Incremental Load
+
+In Data Engineering, Full Load and Incremental Load are two methods used to load data from a source system into a target system (Data Warehouse).
+
+1. Full Load
+Definition: Full Load means loading all the data from the source table into the target table every time the load process runs.
+
+Example:
+
+Suppose your source Customers table contains 1,000 records.
+- First load: 1,000 records are loaded.
+- Second load: All 1,000 records are loaded again.
+- Third load: All records are loaded again, even if only 10 records changed.
+
+
+
+Key point: Full Load is simple but takes more time and resources when the dataset is large.
+
+
+2. Incremental Load
+Definition: Incremental Load means loading only new records or records that have been modified since the previous load.
+
+Example:
+
+Suppose your source Customers table contains 1,000 records.
+- First load: 1,000 records are loaded.
+- Later, 10 new records are inserted.
+- Second load: Only those 10 new records are loaded.
+- If 5 existing records are updated, those changes are also captured
+
+
+Key point: Incremental Load saves time, reduces resource usage, and is suitable for large datasets.
+
+3. Difference between Full Load and Incremental Load
+
+Feature	                    Full Load	           Incremental Load
+Data loaded	            All records	         Only new/changed records
+Execution time	            Usually more	  Usually less
+Resource usage	              High	           Lower
+Complexity	             Simple	         More complex
+Best for	          Small datasets	Large datasets
+
+4. Real-time example
+Imagine an e-commerce company like Amazon.
+- Full Load: Every day, the company loads all 10 lakh customer records into the Data Warehouse.
+- Incremental Load: Every day, it loads only newly registered customers and updated customer records..

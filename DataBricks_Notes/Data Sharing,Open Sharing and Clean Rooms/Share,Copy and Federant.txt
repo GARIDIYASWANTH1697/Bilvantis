@@ -1,0 +1,63 @@
+
+Databricks – Data Sharing, Open Sharing and Clean Rooms
+Topic: Share, Copy and Federate Compared
+First, let's understand why data sharing is important in Databricks.
+
+Imagine Company A has customer and sales data. Company B wants to analyze that data, but Company A doesn't want to send its entire database to Company B.
+
+Databricks provides different ways to share and access data without unnecessarily duplicating it.
+
+There are three important approaches:
+1. Share
+2. Copy
+3. Federate
+
+
+
+1. Share – Share data without copying
+
+Meaning: Share means giving another person or organization access to your existing data without creating another physical copy.
+
+Example:
+- Company A stores sales data in Databricks.
+- Company B wants to analyze sales data.
+- Company A shares the data with Company B using Delta Sharing.
+- Company B can access the shared data without Company A sending a separate CSV file.
+
+Important points:
+- No need to create a separate copy of the shared dataset.
+- Data provider controls access.
+- Changes to shared data can be reflected when the recipient reads it, subject to the sharing mechanism.
+
+
+2. Copy – Create a separate copy of data
+
+Meaning: Copy means creating a separate physical copy of data in another location or system.
+
+Example:
+- Company A has customer data.
+- Company B wants its own dataset.
+- Company A exports the data and sends it to Company B.
+- Company B stores the copied data in its own Databricks environment.
+
+Important points:
+- A separate copy is created.
+- Recipient manages its own copy.
+- If the original data changes, the copied data does not automatically change.
+- Additional storage may be required.
+
+
+3. Federate – Access data from an external source
+Meaning: Federation allows Databricks to access and query data stored in external databases without first moving all that data into Databricks.
+
+Example:
+- Company A stores customer data in PostgreSQL.
+- Company B uses Databricks.
+- Databricks connects to PostgreSQL through a supported federation connection.
+- Company B can query the external data from Databricks.
+
+Important points:
+- Data remains in its original source.
+- No need to copy the entire dataset into Databricks.
+- Queries can access external data.
+- Performance depends on the external system and network.

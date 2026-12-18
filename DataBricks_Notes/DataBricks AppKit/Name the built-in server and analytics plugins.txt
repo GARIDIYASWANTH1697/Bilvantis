@@ -1,0 +1,45 @@
+1. Server Plugin
+
+Purpose: Runs the application's web server.
+
+Key features:
+
+Provides HTTP server functionality.
+Supports REST APIs.
+Serves frontend applications.
+Supports development and production environments.
+
+
+Example:
+
+import { createApp, server } from "@databricks/appkit";
+
+await createApp({
+  plugins: [server()]
+});
+
+
+
+
+2. Analytics Plugin
+
+Purpose: Executes SQL queries against Databricks SQL Warehouses.
+
+Key features:
+
+Executes SQL queries.
+Supports parameterized queries.
+Provides caching.
+Supports JSON and Arrow data formats.
+
+
+Example:
+
+import { createApp, server, analytics } from "@databricks/appkit";
+
+await createApp({
+  plugins: [
+    server(),
+    analytics({})
+  ]
+});

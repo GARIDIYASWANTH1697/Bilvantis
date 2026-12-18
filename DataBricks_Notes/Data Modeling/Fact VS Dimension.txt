@@ -1,0 +1,39 @@
+Data Modeling: Fact vs Dimension in a Real Dataset
+In data modeling, we divide data into two major types: Fact Tables and Dimension Tables.
+
+
+1. Fact Table
+ A Fact Table stores measurable business data such as sales amount, quantity, profit, and revenue.
+ It contains numerical values used for calculations and analysis.
+ It usually contains foreign keys that connect to dimension tables.
+ Example: Sales transactions made by customers.
+
+
+2. Dimension Table
+ A Dimension Table stores descriptive information about business entities.
+ It contains details such as customer name, product name, location, and category.
+ It helps us understand and analyze the data stored in fact tables.
+ Example: Customer details and product information.
+
+
+
+3. Real-time Dataset Example – E-commerce
+
+Fact_Sales
+Sale_ID	Customer_ID	Product_ID	Quantity	Amount
+101	1	501	2	2000
+102	2	502	1	1500
+103	1	503	3	3000
+
+
+Dim_Customer
+Customer_ID	Customer_Name	City
+1	Ravi	Hyderabad
+2	Kiran	Bangalore
+
+
+Dim_Product
+Product_ID	Product_Name	Category
+501	Laptop	Electronics
+502	Mobile	Electronics
+503	Shoes	Fashion

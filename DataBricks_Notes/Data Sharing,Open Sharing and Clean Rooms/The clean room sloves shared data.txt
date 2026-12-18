@@ -1,0 +1,44 @@
+
+Databricks – What a Clean Room Solves That a Share Does Not
+First, let's understand the difference with a real-world example.
+
+1. What does Data Sharing do?
+Data Sharing allows one organization to give another organization access to its data.
+
+Example:
+- Company A has customer purchase data.
+- Company A shares the data with Company B using Delta Sharing.
+- Company B can access and analyze the shared data.
+Limitation: Company B receives access to the shared data. Sharing alone does not provide a controlled environment 
+for both companies to jointly analyze their data while protecting the raw data from each other.
+
+2. What does a Clean Room solve?
+
+A Clean Room provides a controlled environment where multiple organizations can collaborate and analyze their data 
+without directly exposing their raw datasets to one another.
+
+
+Example:
+- Company A has customer purchase data.
+- Company B has advertising campaign data.
+- Both companies want to know how many customers purchased products after seeing advertisements.
+- They use a Clean Room to run approved queries on their combined data.
+- They can receive useful results without freely accessing each other's raw data.
+
+
+3. Share vs Clean Room
+Feature	                       Data Share	                                               Clean Room
+Main purpose	           Give access to data	                                        Secure collaboration
+Data access	          Recipient accesses shared                                     data Controlled analysis
+Raw data visibility	Shared data can be queried by recipient	                  Raw data is protected through controls
+Collaboration	                 Primarily data access	                                    Joint analysis
+Example	                        Sharing sales data	                  Combining sales and advertising insights securely
+
+
+
+4. Important points to remember
+- Share is mainly about providing access to data.
+- Clean Room is about secure collaboration between organizations.
+- Clean Rooms use controls such as approved queries and restricted access to protect data.
+- Clean Rooms are useful when organizations want insights from combined data without freely exposing raw datasets.
+Real-world use case: Banks can collaborate with retailers to analyze customer trends while protecting confidential customer information.

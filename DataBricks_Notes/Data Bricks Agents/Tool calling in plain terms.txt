@@ -1,0 +1,97 @@
+
+
+Tool Calling in Plain Terms
+_____________________________________________________________________________
+
+This concept is related to **Generative AI and Agentic AI
+
+1. What is Tool Calling?
+
+Tool Calling** is a capability that allows an AI model to request external tools to perform specific tasks
+instead of generating an answer using only its own knowledge.
+
+In simple words, Tool Calling means **AI asks a tool to do some work and uses the result to answer the user.
+
+
+
+2. Real-time example
+
+Imagine you ask an AI assistant:
+
+"Calculate the average salary of these employees: 20,000, 30,000 and 40,000."
+
+What happens?
+
+1. User sends a question to the AI.
+2. AI understands that a calculation is required.
+3. AI selects a calculator or Python tool.
+4. The tool performs the calculation.
+5. AI receives the result and responds.
+
+
+
+
+**User**
+
+Calculate average salary.
+
+**AI Model**
+
+Decides to use a calculation tool.
+
+**External Tool (Python)**
+
+(20000 + 30000 + 40000) / 3
+
+**AI Response**
+
+Average Salary = ₹30,000
+
+
+
+
+
+3. Common tools used by AI
+
+| Tool         | Purpose                         |
+| ------------ | ------------------------------- |
+| Python       | Perform calculations            |
+| SQL          | Retrieve database records       |
+| Search API   | Search information              |
+| Calculator   | Perform mathematical operations |
+| External API | Connect with other applications |
+
+
+
+
+
+4. Tool Calling vs Normal AI Response
+
+| Normal AI                                   | Tool Calling                           |
+| ------------------------------------------- | -------------------------------------- |
+| Generates answers using its model knowledge | Can request external tools             |
+| Doesn't necessarily access live data        | Can retrieve external data             |
+| Suitable for general questions              | Suitable for actions and complex tasks |
+
+
+
+
+
+5. Why is Tool Calling important in Databricks?
+
+In Databricks, AI models can use tools such as Unity Catalog functions, Python execution and other supported integrations.
+
+For example, a business user asks:
+
+"Find the total sales for December."
+
+The AI agent can call a SQL-related tool to retrieve sales data and then explain the result.
+
+What did you do and what did you learn?**
+
+I learned how Tool Calling allows AI models to interact with external tools to perform tasks.
+I understood how an AI model identifies the required tool, sends a request, receives the execution result, and generates a final response. 
+I also learned how tools such as Python, SQL, and APIs make AI applications more useful.
+
+Remember: Tool Calling = AI Model + External Tool + Result.
+
